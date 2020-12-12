@@ -1,10 +1,4 @@
-# Database
-
-The database is a sqlite database, holding logbook data like pilots, tails and flights, as well as template data like airports or aircraft.
-
-Apart from the tables themselves, the database also provides a number of views that are used to feed QSqlTableModel and populate the QTableViews in the UI.
-
-## Contents
+# Contents
 
 - [General database layout](#general)
 - [Description of the tables](#tables)
@@ -15,11 +9,15 @@ Apart from the tables themselves, the database also provides a number of views t
 
 # General database layout <a name="general"></a>
 
-## Data Tables
+The database is a sqlite database, holding logbook data like pilots, tails and flights, as well as template data like airports or aircraft.
+
+Apart from the tables themselves, the database also provides a number of [views](https://sqlite.org/lang_createview.html) that are used to feed [QSqlTableModel](https://doc.qt.io/qt-5/qsqltablemodel.html) and populate the [QTableViews](https://doc.qt.io/qt-5/qtableview.html) in the UI.
+
+### Data Tables
 
 The data tables hold data provided by the user and serve the primary functions of the program. These tables are flights, pilots and tails.
 
-## Template Tables
+### Template Tables
 
 The template tables hold data that is used to facilitate functionality and provide additional information that is not provided by the user. These tables are airports and aircraft. In general, the user is not expected to interface with these tables directly, but some sort of editing mechanism may be provided at a later date.
 
@@ -43,25 +41,25 @@ CREATE TABLE "flights" (
 	"tSPSE"	        INTEGER,
 	"tSPME"	        INTEGER,
 	"tMP"	        INTEGER,
-	"tNIGHT"	    INTEGER,
+	"tNIGHT"	INTEGER,
 	"tIFR"	        INTEGER,
 	"tPIC"	        INTEGER,
-	"tPICUS"	    INTEGER,
+	"tPICUS"	INTEGER,
 	"tSIC"	        INTEGER,
 	"tDUAL"	        INTEGER,
 	"tFI"	        INTEGER,
 	"tSIM"	        INTEGER,
 	"pilotFlying"	INTEGER,
 	"toDay"	        INTEGER,
-	"toNight"	    INTEGER,
-	"ldgDay"	    INTEGER,
-	"ldgNight"	    INTEGER,
-	"autoland"	    INTEGER,
+	"toNight"	INTEGER,
+	"ldgDay"	INTEGER,
+	"ldgNight"	INTEGER,
+	"autoland"	INTEGER,
 	"secondPilot"	INTEGER,
 	"thirdPilot"	INTEGER,
 	"ApproachType"	TEXT,
 	"FlightNumber"	TEXT,
-	"Remarks"	    TEXT,
+	"Remarks"	TEXT,
 	PRIMARY KEY("flight_id" AUTOINCREMENT),
 	FOREIGN KEY("acft") REFERENCES "tails"("tail_id")   ON DELETE RESTRICT,
 	FOREIGN KEY("pic")  REFERENCES "pilots"("pilot_id") ON DELETE RESTRICT
@@ -76,15 +74,15 @@ The flight table holds all the data relevant to a flight. Every row in the table
 
 | field   |      value      |  description |
 |---------|-----------------|--------------|
-| flight_id | INTEGER | The primary key of the table. Auto-increments when submitting, i.e. need not be provided |
-| doft | NUMERIC | Date of flight. Format is [ISO 8601](http://www.iso.org/iso/catalogue_detail?csnumber=40874), ref. [Qt::ISODate](https://doc.qt.io/qt-5/qt.html#DateFormat-enum) |
-| dept | TEXT | Departure Aerodrome. Format is [ICAO code](https://en.wikipedia.org/wiki/ICAO_airport_code) |
-| dest | TEXT | Destination Aerodrome. Format is [ICAO code](https://en.wikipedia.org/wiki/ICAO_airport_code) |
-| tofb | INTEGER | Time Off Blocks, in [UTC time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time), expressed as minutes elapsed since midnight |
-| tofb | INTEGER | Time On Blocks, in [UTC time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time), expressed as minutes elapsed since midnight |
-| pic | INTEGER | The Pilot In Command for the flight. This is a [foreign key](https://sqlite.org/foreignkeys.html) referencing pilots.pilot_id |
-| acft | INTEGER | The aircraft flown. This is a [foreign key](https://sqlite.org/foreignkeys.html) referencing tails.tail_id |
-| tblk | INTEGER | Total Block Time, expressed as minutes elapsed since midnight |
+| `flight_id` | INTEGER | The primary key of the table. Auto-increments when submitting, i.e. need not be provided |
+| `doft` | NUMERIC | Date of flight. Format is [ISO 8601](http://www.iso.org/iso/catalogue_detail?csnumber=40874), ref. [Qt::ISODate](https://doc.qt.io/qt-5/qt.html#DateFormat-enum) |
+| `dept` | TEXT | Departure Aerodrome. Format is [ICAO code](https://en.wikipedia.org/wiki/ICAO_airport_code) |
+| `dest` | TEXT | Destination Aerodrome. Format is [ICAO code](https://en.wikipedia.org/wiki/ICAO_airport_code) |
+| `tofb` | INTEGER | Time Off Blocks, in [UTC time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time), expressed as minutes elapsed since midnight |
+| `tonb` | INTEGER | Time On Blocks, in [UTC time](https://en.wikipedia.org/wiki/Coordinated_Universal_Time), expressed as minutes elapsed since midnight |
+| `pic` | INTEGER | The Pilot In Command for the flight. This is a [foreign key](https://sqlite.org/foreignkeys.html) referencing pilots.pilot_id |
+| `acft` | INTEGER | The aircraft flown. This is a [foreign key](https://sqlite.org/foreignkeys.html) referencing tails.tail_id |
+| `tblk` | INTEGER | Total Block Time, expressed as minutes elapsed since midnight |
 
 <details><summary>Optional fields</summary>
 <p>
@@ -101,11 +99,11 @@ CREATE TABLE "pilots" (
     "pilot_id"       INTEGER NOT NULL,
     "piclastname"	 TEXT    NOT NULL,
     "picfirstname"	 TEXT,
-    "alias"          TEXT,
-    "company"        TEXT,
-    "employeeid"     TEXT,
-    "phone"          TEXT,
-    "email"          TEXT,
+    "alias"              TEXT,
+    "company"            TEXT,
+    "employeeid"         TEXT,
+    "phone"              TEXT,
+    "email"              TEXT,
     "displayname"	 TEXT,
     PRIMARY KEY("pilot_id" AUTOINCREMENT)
     );
@@ -118,20 +116,20 @@ CREATE TABLE "pilots" (
 
 | field   |      value      |  description |
 |---------|-----------------|--------------|
-| pilot_id | INTEGER | The primary key of the table, referenced by `flights.pic`. Auto-increments.
-| piclastname | TEXT | The last name(s) of the pilot
+| `pilot_id` | INTEGER | The primary key of the table, referenced by `flights.pic`. Auto-increments.
+| `piclastname` | TEXT | The last name(s) of the pilot
 
 <details><summary>Optional Fields</summary>
 <p>
 
 | field   |      value      |  description |
 |---------|-----------------|--------------|
-| picfirstname | TEXT | The first name(s) of the pilot
-| alias | TEXT | An alias, nick-name, call-sign, etc.
-| company | TEXT | Company
-| employeeid | TEXT | Employee ID or crew code
-| phone | TEXT | Phone number
-| email | TEXT | eMail-Adress
+| `picfirstname` | TEXT | The first name(s) of the pilot
+| `alias` | TEXT | An alias, nick-name, call-sign, etc.
+| `company` | TEXT | Company
+| `employeeid` | TEXT | Employee ID or crew code
+| `phone` | TEXT | Phone number
+| `email` | TEXT | eMail-Adress
 
 </p>
 </details>
@@ -155,22 +153,22 @@ The first entry in the pilot logbook is the logbook owner. This ensures he is ea
 CREATE TABLE "tails" (
      "tail_id"        INTEGER NOT NULL, 
      "registration"	  TEXT    NOT NULL, 
-     "company"        TEXT, 
-     "make"           TEXT, 
-     "model"          TEXT, 
-     "variant"        TEXT, 
+     "company"            TEXT, 
+     "make"               TEXT, 
+     "model"              TEXT, 
+     "variant"            TEXT, 
      "singlepilot"	  INTEGER, 
-     "multipilot"     INTEGER, 
+     "multipilot"         INTEGER, 
      "singleengine"	  INTEGER, 
      "multiengine"	  INTEGER, 
-     "unpowered"      INTEGER, 
-     "piston"         INTEGER, 
-     "turboprop"      INTEGER, 
-     "jet"            INTEGER, 
-     "light"          INTEGER, 
-     "medium"         INTEGER, 
-     "heavy"          INTEGER, 
-     "super"          INTEGER, 
+     "unpowered"          INTEGER, 
+     "piston"             INTEGER, 
+     "turboprop"          INTEGER, 
+     "jet"                INTEGER, 
+     "light"              INTEGER, 
+     "medium"             INTEGER, 
+     "heavy"              INTEGER, 
+     "super"              INTEGER, 
      PRIMARY KEY("tail_id" AUTOINCREMENT)
      );
 ```
@@ -182,8 +180,8 @@ CREATE TABLE "tails" (
 
 | field   |      value      |  description | example |
 |---------|-----------------|--------------|---------|
-| tail_id | INTEGER | The primary key of the table, referenced by `flights.acft`. Auto-increments. | `23`
-| registration | TEXT | The [registration](https://en.wikipedia.org/wiki/Aircraft_registration) of the aircraft | `D-LMAO`
+| `tail_id` | INTEGER | The primary key of the table, referenced by `flights.acft`. Auto-increments. | `23`
+| `registration` | TEXT | The [registration](https://en.wikipedia.org/wiki/Aircraft_registration) of the aircraft | `D-LMAO`
 
 <details><summary>Optional Fields</summary>
 <p>
@@ -191,22 +189,22 @@ CREATE TABLE "tails" (
 
 | field   |      value      |  description | example |
 |---------|-----------------|--------------|---------|
-| company | TEXT | The company the aircraft belongs to | `PANAM`
-| make | TEXT | The [manufacturer](https://en.wikipedia.org/wiki/List_of_aircraft_manufacturers_by_ICAO_name) of the aircraft | `Boeing`
-| model | TEXT | The model of the aircraft | `747`
-| variant | TEXT | The variant of the aircroft | `400`
-| singlepilot | INTEGER | Whether the aircraft is certified for single-pilot operations | `0`
-| multipilot | INTEGER | Whether the aircraft is certified for multi-pilot operations | `1`
-| singleengine | INTEGER | Whether the aircraft is single-engine | `0`
-| multiengine | INTEGER | Whether the aircraft is multi-engine | `1`
-| unpowered | INTEGER | Engine Type | `0`
-| piston | INTEGER | Engine Type | `0`
-| turboprop | INTEGER | Engine Type | `0`
-| jet | INTEGER | Engine Type | `1`
-| light | INTEGER | [Weight Category](https://www.skybrary.aero/index.php/ICAO_Wake_Turbulence_Category) | `0`
-| medium | INTEGER | Weight Category | `0`
-| heavy | INTEGER | Weight Category | `1`
-| super | INTEGER | Weight Category | `0`
+| `company` | TEXT | The company the aircraft belongs to | `PANAM`
+| `make` | TEXT | The [manufacturer](https://en.wikipedia.org/wiki/List_of_aircraft_manufacturers_by_ICAO_name) of the aircraft | `Boeing`
+| `model` | TEXT | The model of the aircraft | `747`
+| `variant` | TEXT | The variant of the aircroft | `400`
+| `singlepilot` | INTEGER | Whether the aircraft is certified for single-pilot operations | `0`
+| `multipilot` | INTEGER | Whether the aircraft is certified for multi-pilot operations | `1`
+| `singleengine` | INTEGER | Whether the aircraft is single-engine | `0`
+| `multiengine` | INTEGER | Whether the aircraft is multi-engine | `1`
+| `unpowered` | INTEGER | Engine Type | `0`
+| `piston` | INTEGER | Engine Type | `0`
+| `turboprop` | INTEGER | Engine Type | `0`
+| `jet` | INTEGER | Engine Type | `1`
+| `light` | INTEGER | [Weight Category](https://www.skybrary.aero/index.php/ICAO_Wake_Turbulence_Category) | `0`
+| `medium` | INTEGER | Weight Category | `0`
+| `heavy` | INTEGER | Weight Category | `1`
+| `super` | INTEGER | Weight Category | `0`
 
 </p>
 </details>
@@ -224,8 +222,8 @@ A <b>tail</b> is unique, identified internally by its guaranteed unique `tail_id
 An <b>aircraft</b> is a template that holds information that tail 'instances' can share.
 |table|Description
 |-----|-----------------|
-|tails|Individual aircraft|
-|aircraft|Template for aircraft type|
+|`tails`|Individual aircraft|
+|`aircraft`|Template for aircraft type|
 
 > The <b>tails</b> 'D-LMAO' and 'LN-NEN' are two different aircraft, however they are both the same type of <b>aircraft</b> 'Boeing 737-800'.
 
