@@ -18,7 +18,7 @@ See https://wiki.qt.io/Qt_Coding_Style for general code style guidelines.
 |Type Alias|follow Qt Convention|`using NewType = QMap<QString, int>`|
 
 
-### example
+## Examples
 
 ```c++
 const auto IMPORTANT_CONSTANT = ASecretOfUniverse(42);
@@ -34,4 +34,20 @@ APilotEntry(int throwaway_variable)
 - foo_bar()         - a static "utility" function
 - niceVariable      - an important variable
 - nice_variable     - a "consumable", limited scope variable.
+```
+```c++
+class Foo {
+    int rowId;
+    Foo(int row_id) : rowId(row_id) {}
+    void set(int parameter);
+}
+
+void Foo::set(int parameter)
+{
+   auto calc_flag = false;
+   // complex calculations
+   if(!calc_flag)
+       return;
+   ...
+}
 ```
