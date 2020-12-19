@@ -16,6 +16,9 @@ See https://wiki.qt.io/Qt_Coding_Style for general code style guidelines.
 |Limited scope variables|snake_case|`temporary_variable`|
 |constants|All capital snake_case | `const auto IMPORTANT_CONSTANT = ASecretOfUniverse(42);`|
 |Type Alias|follow Qt Convention|`using NewType = QMap<QString, int>`|
+|Slots|For slots connected to qt signals, use the Qt Convention|`void on_<object name>_<signal name>(<signal parameters>);`|
+|Slots|For slots connected to custom signals, use the Qt Convention, but omit the first underscore|`void on<object name>_<signal name>(<signal parameters>);`|
+|connecting signals and slots|Use the new QObject::connect syntax (to be ready for Qt6)|example [here](https://wiki.qt.io/New_Signal_Slot_Syntax)|
 
 
 ## Examples
@@ -50,4 +53,35 @@ void Foo::set(int parameter)
        return;
    ...
 }
+```
+
+```cpp
+class CustomClass : public QObject
+{
+    Q_OBJECT
+public:
+    explicit CustomClass(QObject *parent = nullptr);
+    void doStuff();
+
+signals:
+    void customSignal(const QString&);
+    void otherCustomSignal();
+    
+private slots:
+    // slots connected to qt signals
+    void on_QObject_QSignal();
+    void on_lineEdit_editingFinished();
+    void on_pushButton_clicked();
+    // slots connected to custom signals
+    void onCustomObject_customSignal(const QString &arg1);
+    void onSomeOtherCustomObject_otherCustomSignal();
+};
+```
+
+```cpp
+QObject::connect(sender, &QLineEdit::editingFinished,
+                 receiver, &SomeDialog::on_receiver_editingFinished);
+
+QObject::connect(customObject, &CustomClass::customSignal,
+                 receiver, &SomeDialog::onReceiver_customSignal);
 ```
