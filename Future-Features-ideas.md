@@ -19,3 +19,18 @@ Most people already have an electronic logbook. In order for them to be able to 
 * Determine the various formats other apps use
 * Develop framework for parsing CSV, xls or JSON
 * Develop DB functionality to mass-import entries
+
+# 3: Support for decimal time support
+
+In some areas it is common to log time in decimal format, i.e. 1h45m would be 1.75
+
+## Requirements
+* No changes to database required, time is already logged as minutes and would only have
+to be parsed differently
+* Adjustments to views
+* NewFlightDialog needs support added for decimal time
+
+# 4: CustomViewDialog
+At the moment we provide 2 default views of the logbook. It would be nice if the user could customize what layout and data he would like to see displayed in his logbook.
+## Requirements
+* Create a dialog(or wigdet) in which the user can create his own view of the database.
