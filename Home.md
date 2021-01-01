@@ -9,9 +9,9 @@ If you want to contribute to the project, get in touch here [here](mailto:felix.
 
 ## Documentation
 
-This project uses the [gitflow workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+This project uses the [gitflow workflow](https://github.com/fiffty-50/openpilotlog/wiki/Gitflow-Workflow).
 
-For code documentation head over to [doxygen](https://fiffty-50.github.io/openpilotlog/html/index.html)
+For code documentation head over to [doxygen](https://fiffty-50.github.io/openpilotlog/html/index.html).
 
 You can find our [code style conventions](https://github.com/fiffty-50/openpilotlog/wiki/Coding-Style) in this wiki.
 
