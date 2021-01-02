@@ -34,3 +34,11 @@ to be parsed differently
 At the moment we provide 2 default views of the logbook. It would be nice if the user could customize what layout and data he would like to see displayed in his logbook.
 ## Requirements
 * Create a dialog(or wigdet) in which the user can create his own view of the database.
+
+# 5: Subclass QSqlTableModel to allow a secondary sorting column
+
+In the pilots and aircraft widget, the user can select to sort his display based on each of the shown columns by clicking on the table header and/or by saving the default sort column in the settingswidget. Unfortunately, QSqlTableModel only allows sorting by one column. It would be nice to sort by a second column as well, for example, sort pilots by company, and then by name, similar to how excel sorts multiple columns.
+## Requirements
+Either:
+* Write logic that sorts by one column first, and then by the other, effectively calling the sort method twice. This would be quite clunky to implement
+* Subclass QSqlTableModel to include this functionality. This would be the preferred solution.
