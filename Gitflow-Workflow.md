@@ -4,11 +4,11 @@ This project uses the [gitflow workflow](https://www.atlassian.com/git/tutorials
 
 ## Working on a feature
 
-- create `develop-feature` branch from develop
-- write code, push commits to `develop-feature`
-- once ready, create pull request from `develop-feature` to `develop`
-- we will discuss and review the changes, adjust if required and commit changes to ‘develop-whatever’
-- once all issues are worked through, we will merge `develop-feature` into `develop`
+- create `develop-foo-feature` branch from develop
+- write code, push commits to `develop-foo-feature`
+- once ready, create pull request from `develop-foo-feature` to `develop`
+- we will discuss and review the changes, adjust if required and commit changes to ‘develop-foo-feature`
+- once all issues are worked through, we will merge `develop-foo-feature` into `develop`
 
 ## Feature Freeze - Creating the Release branch
 
