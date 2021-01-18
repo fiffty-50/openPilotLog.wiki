@@ -22,7 +22,7 @@ See https://wiki.qt.io/Qt_Coding_Style for general code style guidelines.
 
 Aim to construct and use strings in the most efficient way. 
 
-- For all user-facing strings use [tr()](), so that the app is translatable.
+- For all user-facing strings use [tr()](https://doc.qt.io/qt-5/i18n-source-translation.html), so that the app is translatable.
 
 - Use [QStringLiteral](https://doc-snapshots.qt.io/qt6-dev/qstring.html#QStringLiteral) where possible, except when using a function that has a `char *` overload.
 
