@@ -10,13 +10,47 @@ See https://wiki.qt.io/Qt_Coding_Style for general code style guidelines.
 |File|All lowercase, follow Qts conventions.|`src/subdirectory/directory-of-doom/adatabase.h`|
 |Class|PascalCase, follow Qt convention but change `Q` to `A`| `class ADataBase`|
 |Methods|camelCase|`methodOfClass`
+|Member variable|camelCase|`importantVariable`
 |Free Function|camelCase with an extra `a`|`aConquerTheWorld()`|
 |Static Function|Without `a` and snake_case to emphasise limited scope|`void utility_function_one()`|
-|Important variable|camelCase|`importantVariable`
 |Limited scope variables|snake_case|`temporary_variable`|
 |constants|All capital snake_case | `const auto IMPORTANT_CONSTANT = ASecretOfUniverse(42);`|
 |Type Alias|follow Qt Convention|`using NewType = QMap<QString, int>`|
 
+## Boolean Expressions
+Consider the [following](https://github.com/fiffty-50/openpilotlog/discussions/74):
+
+```c++
+if(!selected) { ... }
+```
+
+In this case what does `selected` mean? Selected or not, so bool? or the selected pointer is null? or perhaps selected is a numerical so 0? In order to avoid confusion and make the code more readable, be explicit when using boolean expressions to compare numerical values, enums and pointers.
+
+- Numeric
+
+    ```c++
+    if(i == 0) ...  // Good
+    if(!i) ...      // Bad
+    ```
+- Enum
+
+    ```c++
+    if(e == Enum::someValue) // Good
+    if(e == 7)               // Bad
+    ```
+
+- Pointers
+
+    ```c++
+    if(p == nullptr) // Good
+    if(!p)           // Bad
+    ```
+- For bool variables, the abbreviated notation is acceptable:
+
+    ```c++
+    if(!b)         // This is fine
+    if(b == false) // This is also fine
+    ```
 
 ## Strings in openPilotLog
 
